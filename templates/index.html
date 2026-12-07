@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+<html lang="ml">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the 2027 Malayalam calendar with Kerala festivals, holidays, Malayalam dates and monthly calendar.">
+    <meta name="theme-color" content="#261A66">
+
+    <title>2027 Malayalam Calendar | Kerala</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;500;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">📅</span>
+            <div>
+                <h2>Malayalam Calendar</h2>
+                <p>കേരള കലണ്ടർ 2027</p>
+            </div>
+        </div>
+
+        <div class="nav-year">
+            2027
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+
+<section class="kerala-hero">
+
+    <div class="hero-text">
+        <span class="hero-tag">KERALA CALENDAR 2027</span>
+
+        <h1>2027 മലയാളം കലണ്ടർ</h1>
+
+        <p>
+            മലയാള മാസങ്ങൾ, തിയതികൾ, വിശേഷദിവസങ്ങൾ,
+            ആഘോഷങ്ങൾ എന്നിവ ഒരുമിച്ച്.
+        </p>
+
+        <div class="hero-line"></div>
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="hero-year">2027</div>
+
+        <div class="backwater-scene"></div>
+
+        <img
+            class="kathakali-img"
+            src="{{ url_for('static', filename='images/kathakali.png') }}"
+            alt="Traditional Kathakali performer" loading="eager" decoding="async" onerror="this.style.display='none'"
+        >
+
+        <img
+            class="elephant-img"
+            src="{{ url_for('static', filename='images/elephant.png') }}"
+            alt="Decorated Kerala temple elephant" loading="eager" decoding="async" onerror="this.style.display='none'"
+        >
+
+        <div class="hero-wave"></div>
+
+    </div>
+
+</section>
+
+
+
+    <!-- STATISTICS -->
+
+    <section class="stats-container">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">📆</div>
+
+            <div>
+                <h3 id="totalDays">365</h3>
+                <p>Total Days</p>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">🎉</div>
+
+            <div>
+                <h3 id="totalFestivals">0</h3>
+                <p>Festivals</p>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">🏖️</div>
+
+            <div>
+                <h3 id="totalHolidays">0</h3>
+                <p>Holidays</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALENDAR SECTION -->
+
+    <section class="calendar-section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>മാസ കലണ്ടർ</h2>
+                <p>Monthly Calendar</p>
+            </div>
+
+            <button class="today-btn" onclick="goToJanuary()">
+                January 2027
+            </button>
+
+        </div>
+
+
+        <!-- MONTH NAVIGATION -->
+
+        <div class="calendar-card">
+
+            <div class="calendar-header">
+
+                <button class="nav-btn"
+                        onclick="changeMonth(-1)">
+                    &#10094;
+                </button>
+
+
+                <div class="month-title">
+
+                    <h2 id="monthName">January 2027</h2>
+
+                    <p id="mlMonth">മലയാള മാസം</p>
+
+                </div>
+
+
+                <button class="nav-btn"
+                        onclick="changeMonth(1)">
+                    &#10095;
+                </button>
+
+            </div>
+
+
+            <!-- WEEK DAYS -->
+
+            <div class="weekdays">
+
+                <div class="sunday">ഞായർ</div>
+
+                <div>തിങ്കൾ</div>
+
+                <div>ചൊവ്വ</div>
+
+                <div>ബുധൻ</div>
+
+                <div>വ്യാഴം</div>
+
+                <div>വെള്ളി</div>
+
+                <div>ശനി</div>
+
+            </div>
+
+
+            <!-- CALENDAR DAYS -->
+
+            <div id="calendarDays" class="calendar-days">
+
+                <div class="loading">
+                    Loading Calendar...
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- LEGEND -->
+
+        <div class="legend">
+
+            <div>
+                <span class="legend-dot holiday-dot"></span>
+                ഞായർ / അവധി
+            </div>
+
+            <div>
+                <span class="legend-dot normal-dot"></span>
+                സാധാരണ ദിവസം
+            </div>
+
+            <div>
+                <span class="legend-dot festival-dot"></span>
+                വിശേഷദിവസം
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FESTIVAL SECTION -->
+
+    <section class="festival-section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>പ്രധാന വിശേഷദിവസങ്ങൾ</h2>
+                <p>Festivals & Important Days</p>
+            </div>
+
+        </div>
+
+
+        <div id="festivalList" class="festival-list">
+
+            <p class="loading">Loading festivals...</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SEARCH SECTION -->
+
+    <section class="search-section">
+
+        <h2>വിശേഷദിവസങ്ങൾ തിരയാം</h2>
+
+        <p>Search Festivals and Malayalam Months</p>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="ഉദാ: Onam, വിഷു, ചിങ്ങം..."
+            >
+
+            <button onclick="searchCalendar()">
+                Search
+            </button>
+
+        </div>
+
+        <div id="searchResults"></div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>2027 മലയാളം കലണ്ടർ</h3>
+
+        <p>
+            Malayalam Calendar | Kerala
+        </p>
+
+        <p class="copyright">
+            © 2027 Malayalam Calendar | Designed & Developed by AMIIITXX
+        </p>
+
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    // =====================================
+    // GLOBAL VARIABLES
+    // =====================================
+
+    let currentMonth = 1;
+
+    const currentYear = 2027;
+
+    const englishMonths = [
+        "January", "February", "March",
+        "April", "May", "June",
+        "July", "August", "September",
+        "October", "November", "December"
+    ];
+
+
+    // =====================================
+    // LOAD CALENDAR
+    // =====================================
+
+    async function loadCalendar() {
+
+        const calendarDays =
+            document.getElementById("calendarDays");
+
+        calendarDays.innerHTML =
+            '<div class="loading">Loading...</div>';
+
+        try {
+
+            const response = await fetch(
+                `/api/calendar/${currentYear}/${currentMonth}`
+            );
+
+            if (!response.ok) {
+                throw new Error("Calendar loading failed");
+            }
+
+            const data = await response.json();
+
+            renderCalendar(data);
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+            calendarDays.innerHTML =
+                '<p class="error">Unable to load calendar data.</p>';
+
+        }
+
+    }
+
+
+    // =====================================
+    // RENDER CALENDAR
+    // =====================================
+
+    function renderCalendar(data) {
+
+        const calendarDays =
+            document.getElementById("calendarDays");
+
+        calendarDays.innerHTML = "";
+
+        document.getElementById("monthName").innerText =
+            englishMonths[currentMonth - 1] + " 2027";
+
+
+        if (!data.length) {
+
+            calendarDays.innerHTML =
+                '<p class="error">No calendar data available.</p>';
+
+            return;
+
+        }
+
+
+        // Malayalam month name
+
+        const months = [
+            ...new Set(
+                data.map(day => day.Malayalam_Month)
+                    .filter(Boolean)
+            )
+        ];
+
+        document.getElementById("mlMonth").innerText =
+            months.join(" / ");
+
+
+        // First day of month
+
+        const firstDay = new Date(
+            currentYear,
+            currentMonth - 1,
+            1
+        ).getDay();
+
+
+        // Empty spaces
+
+        for (let i = 0; i < firstDay; i++) {
+
+            const empty = document.createElement("div");
+
+            empty.className = "day empty";
+
+            calendarDays.appendChild(empty);
+
+        }
+
+
+        // Render each day
+
+        data.forEach(day => {
+
+            const box = document.createElement("div");
+
+            box.className = "day";
+
+
+            const dateObject = new Date(
+                day.English_Date + "T00:00:00"
+            );
+
+            const englishDate =
+                dateObject.getDate();
+
+
+            const isSunday =
+                dateObject.getDay() === 0;
+
+
+            const isHoliday =
+                String(day.Is_Holiday)
+                    .trim()
+                    .toLowerCase() === "yes";
+
+
+            const hasFestival =
+                Boolean(day.Festival_or_Event);
+
+
+            if (isSunday || isHoliday) {
+
+                box.classList.add("holiday");
+
+            }
+
+
+            if (hasFestival) {
+
+                box.classList.add("festival-day");
+
+            }
+
+
+            // English date
+
+            const enDate = document.createElement("div");
+
+            enDate.className = "english-date";
+
+            enDate.textContent = englishDate;
+
+
+            // Malayalam date
+
+            const mlDate = document.createElement("div");
+
+            mlDate.className = "ml-date";
+
+            mlDate.textContent =
+                day.Malayalam_Date || "-";
+
+
+            // Malayalam day
+
+            const mlDay = document.createElement("div");
+
+            mlDay.className = "ml-day";
+
+            mlDay.textContent =
+                day.Malayalam_Day || "";
+
+
+            // Festival name
+
+            const event = document.createElement("div");
+
+            event.className = "day-event";
+
+            event.textContent =
+                day.Festival_or_Event || "";
+
+
+            box.append(
+                enDate,
+                mlDate,
+                mlDay,
+                event
+            );
+
+
+            if (hasFestival) {
+
+                box.title = day.Festival_or_Event;
+
+            }
+
+
+            calendarDays.appendChild(box);
+
+        });
+
+    }
+
+
+    // =====================================
+    // MONTH NAVIGATION
+    // =====================================
+
+    function changeMonth(direction) {
+
+        currentMonth += direction;
+
+        if (currentMonth < 1) {
+
+            currentMonth = 12;
+
+        }
+
+        else if (currentMonth > 12) {
+
+            currentMonth = 1;
+
+        }
+
+        loadCalendar();
+
+    }
+
+
+    function goToJanuary() {
+
+        currentMonth = 1;
+
+        loadCalendar();
+
+    }
+
+
+    // =====================================
+    // LOAD FESTIVALS
+    // =====================================
+
+    async function loadFestivals() {
+
+        try {
+
+            const response =
+                await fetch("/api/festivals");
+
+            const festivals =
+                await response.json();
+
+            const container =
+                document.getElementById("festivalList");
+
+            container.innerHTML = "";
+
+
+            if (!festivals.length) {
+
+                container.innerHTML =
+                    "<p>No festivals available.</p>";
+
+                return;
+
+            }
+
+
+            festivals.forEach(item => {
+
+                const card =
+                    document.createElement("div");
+
+                card.className = "festival-card";
+
+
+                const date = document.createElement("h3");
+
+                date.textContent =
+                    `${item.English_Date} | ${item.Malayalam_Date} ${item.Malayalam_Month}`;
+
+
+                const name = document.createElement("p");
+
+                name.textContent =
+                    item.Festival_or_Event;
+
+
+                card.append(date, name);
+
+                container.appendChild(card);
+
+            });
+
+        }
+
+        catch (error) {
+
+            console.error("Festival Error:", error);
+
+        }
+
+    }
+
+
+    // =====================================
+    // LOAD STATISTICS
+    // =====================================
+
+    async function loadStatistics() {
+
+        try {
+
+            const response =
+                await fetch("/api/info");
+
+            const info =
+                await response.json();
+
+
+            document.getElementById("totalDays")
+                .innerText = info.total_days;
+
+            document.getElementById("totalFestivals")
+                .innerText = info.total_festivals;
+
+            document.getElementById("totalHolidays")
+                .innerText = info.total_holidays;
+
+        }
+
+        catch (error) {
+
+            console.error("Statistics Error:", error);
+
+        }
+
+    }
+
+
+    // =====================================
+    // SEARCH CALENDAR
+    // =====================================
+
+    async function searchCalendar() {
+
+        const keyword =
+            document.getElementById("searchInput")
+                .value.trim();
+
+        const results =
+            document.getElementById("searchResults");
+
+        if (!keyword) {
+
+            results.textContent =
+                "Please enter a search keyword.";
+
+            return;
+
+        }
+
+
+        try {
+
+            const response = await fetch(
+                `/api/search?q=${encodeURIComponent(keyword)}`
+            );
+
+            const data = await response.json();
+
+            results.innerHTML = "";
+
+
+            if (!data.length) {
+
+                results.textContent =
+                    "No matching results found.";
+
+                return;
+
+            }
+
+
+            data.forEach(item => {
+
+                const result =
+                    document.createElement("div");
+
+                result.className = "search-result";
+
+
+                const date = document.createElement("strong");
+
+                date.textContent =
+                    item.English_Date;
+
+
+                const name = document.createElement("span");
+
+                name.textContent =
+                    item.Festival_or_Event ||
+                    item.Malayalam_Month;
+
+
+                result.append(date, name);
+
+                results.appendChild(result);
+
+            });
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+            results.textContent =
+                "Search failed.";
+
+        }
+
+    }
+
+
+    // =====================================
+    // ENTER KEY SEARCH
+    // =====================================
+
+    document.getElementById("searchInput")
+        .addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+
+                searchCalendar();
+
+            }
+
+        });
+
+
+    // =====================================
+    // INITIALIZE WEBSITE
+    // =====================================
+
+    loadCalendar();
+
+    loadFestivals();
+
+    loadStatistics();
+
+</script>
+
+</body>
+
+</html>
